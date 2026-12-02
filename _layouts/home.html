@@ -18,15 +18,14 @@
     </section>
     <div id="main">
         {% include tiles.html %}
+        {% assign home_content = content | strip %}
+        {% if home_content != "" %}
         <section id="two">
             <div class="inner">
-                <header class="major">
-                </header>
-                <p>{{ content }}</p>
-                <ul class="actions">
-                </ul>
+                {{ content }}
             </div>
         </section>
+        {% endif %}
     </div>
     {% include footer.html %}
 </body>

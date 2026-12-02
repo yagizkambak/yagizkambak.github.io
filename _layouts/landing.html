@@ -3,7 +3,7 @@
 {% include head.html %}
 <body>
     {% include header.html %}
-    <section id="banner" class="style2">
+    <section id="banner" class="{{ page.banner-style | default: 'style2' }}">
         <div class="inner">
             <span class="image">
                 <img src="{{ site.baseurl }}/{{ page.image }}" alt="">

@@ -60,7 +60,10 @@
 			}
 
 			header {
-				width: auto;
+				// Same as other major headers: as wide as the title, so the
+				// underline matches the text instead of spanning the page.
+				width: max-content;
+				max-width: 100%;
 
 				> :first-child {
 					width: auto;
@@ -110,6 +113,15 @@
 		&.style4 { &:after { background-color: _palette(accent4); } }
 		&.style5 { &:after { background-color: _palette(accent5); } }
 		&.style6 { &:after { background-color: _palette(accent6); } }
+
+		// Lets the photo show through: dark behind the title, fading out to the right.
+		&.style-photo {
+			&:after {
+				background-color: transparent;
+				background-image: linear-gradient(90deg, transparentize(_palette(bg), 0.1) 0%, transparentize(_palette(bg), 0.45) 50%, transparentize(_palette(bg), 0.8) 100%);
+				opacity: 1;
+			}
+		}
 
 		body.is-loading & {
 			&:after {

@@ -3,8 +3,15 @@
 {% include head.html %}
 <body>
 	{% include header.html %}
+	<style>
+		/* Keep articles at a readable line length and size on wide screens. */
+		#main .post .inner {
+			max-width: 42em;
+			font-size: 0.9em;
+		}
+	</style>
 	<div id="main" class="alt">
-		<section id="one">
+		<section id="one" class="post">
 			<div class="inner">
 				<header class="major">
 					<h1>{{ page.title }}</h1>

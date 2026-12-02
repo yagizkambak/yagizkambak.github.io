@@ -43,6 +43,12 @@
 			header {
 				position: relative;
 				z-index: 3;
+
+				// Underline as wide as the title, not the (longer) description below it.
+				&.major > h3 {
+					max-width: 100%;
+					width: max-content;
+				}
 			}
 
 			h3 {

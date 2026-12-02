@@ -1,0 +1,26 @@
+# Projects listed on the Projects page, in display order.
+- title: Glabby
+  image: /assets/images/glabby.png
+  summary: >-
+    A keyboard-first terminal UI for GitLab. Glabby brings the GitLab pages you
+    keep open all day into one terminal: pipelines and their graph, live job
+    logs, merge requests, deployments, packages and container images. Read them
+    and act on them without leaving the keyboard.
+  meta: Go · Linux, macOS & Windows · Apache-2.0
+  links:
+    - label: Visit Glabby
+      url: https://yagizkambak.github.io/glabby/
+    - label: Source Code
+      url: https://github.com/yagizkambak/glabby
+
+- title: Vitaline
+  image: /assets/images/vitaline.png
+  summary: >-
+    A desktop app that shows CI pipeline status as a notch-style HUD at the top
+    of your screen, or as a widget you park anywhere. It watches GitLab, GitHub
+    Actions and Azure DevOps at the same time: retry or cancel jobs, read the
+    log of a failed job, and get notified when a new merge request opens.
+  meta: Tauri + React · Windows & macOS
+  links:
+    - label: Source Code
+      url: https://github.com/codevitatech/vitaline

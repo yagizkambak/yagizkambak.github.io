@@ -1,12 +1,67 @@
+	// Tighter than the theme's default 4em top/bottom padding. The selector
+	// matches #wrapper > * > .inner from _wrapper.scss so it can override it.
+	#wrapper > #footer > .inner {
+		padding-bottom: 2.25em;
+		padding-top: 2.25em;
+	}
+
 	#footer {
+		text-align: center;
+
+		.signature {
+			font-size: 0.75em;
+			font-weight: _font(weight-bold);
+			letter-spacing: 0.25em;
+			margin-bottom: 1.25em;
+			text-transform: uppercase;
+
+			strong {
+				color: _palette(fg-bold);
+			}
+
+			span {
+				color: rgba(244, 244, 255, 0.55);
+			}
+
+			.separator {
+				color: rgba(244, 244, 255, 0.3);
+				margin: 0 0.5em;
+			}
+		}
+
+		.icons {
+			margin-bottom: 1.25em;
+
+			li {
+				padding: 0 0.4em;
+
+				&:last-child {
+					padding-right: 0.4em;
+				}
+			}
+
+			a.icon.alt:before {
+				font-size: 1.1em;
+				height: 2.2em;
+				line-height: 2.2em;
+				width: 2.2em;
+				@include vendor('transition', ('background-color #{_duration(transition)} ease-in-out', 'transform #{_duration(transition)} ease-in-out'));
+			}
+
+			a.icon.alt:hover:before {
+				@include vendor('transform', 'translateY(-3px)');
+			}
+		}
+
 		.copyright {
 			font-size: 0.8em;
 			list-style: none;
+			margin-bottom: 0;
 			padding-left: 0;
 
 			li {
 				border-left: solid 1px _palette(border);
-				color: _palette(fg-light);
+				color: rgba(244, 244, 255, 0.45);
 				display: inline-block;
 				line-height: 1;
 				margin-left: 1em;

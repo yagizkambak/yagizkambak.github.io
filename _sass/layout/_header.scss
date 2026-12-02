@@ -5,8 +5,12 @@
 
 	#header {
 		@include vendor('display', 'flex');
-		background-color: _palette(bg-alt);
-		box-shadow: 0 0 0.25em 0 rgba(0,0,0,0.15);
+		// Translucent bar that blurs the page scrolling under it.
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		background-color: transparentize(_palette(bg), 0.15);
+		border-bottom: solid 1px _palette(border);
+		box-shadow: none;
 		cursor: default;
 		font-weight: _font(weight-bold);
 		height: 3.25em;
@@ -28,28 +32,32 @@
 			line-height: inherit;
 			padding: 0 1.5em;
 
+			// Name | title, matching the footer signature.
 			strong {
-				@include vendor('transition', (
-					'background-color #{_duration(transition)} ease-in-out',
-					'color #{_duration(transition)} ease-in-out'
-				));
-				background-color: _palette(fg-bold);
-				color: _palette(bg);
+				@include vendor('transition', 'color #{_duration(transition)} ease-in-out');
+				color: _palette(fg-bold);
 				display: inline-block;
-				line-height: 1.65em;
-				margin-right: 0.325em;
-				padding: 0 0.125em 0 (_font(letter-spacing-alt) + 0.125em);
+
+				&:after {
+					color: rgba(244, 244, 255, 0.3);
+					content: '|';
+					margin: 0 0.75em;
+				}
+			}
+
+			span {
+				color: rgba(244, 244, 255, 0.55);
 			}
 
 			&:hover {
 				strong {
-					background-color: _palette(highlight);
+					color: _palette(highlight);
 				}
 			}
 
 			&:active {
 				strong {
-					background-color: desaturate(darken(_palette(highlight), 15), 5);
+					color: desaturate(darken(_palette(highlight), 15), 5);
 				}
 			}
 		}
@@ -125,16 +133,12 @@
 			@include vendor('transition', 'opacity #{_duration(banner)} ease');
 			@include vendor('transition-delay', '0.75s');
 			@include vendor('animation', 'none');
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
 			background-color: transparent;
+			border-bottom-color: transparent;
 			box-shadow: none;
 			position: absolute;
-
-			&.style1 { .logo { strong { color: _palette(accent1); } } }
-			&.style2 { .logo { strong { color: _palette(accent2); } } }
-			&.style3 { .logo { strong { color: _palette(accent3); } } }
-			&.style4 { .logo { strong { color: _palette(accent4); } } }
-			&.style5 { .logo { strong { color: _palette(accent5); } } }
-			&.style6 { .logo { strong { color: _palette(accent6); } } }
 		}
 
 		body.is-loading & {

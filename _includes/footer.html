@@ -1,6 +1,7 @@
 <!-- Footer -->
 <footer id="footer">
 	<div class="inner">
+		<p class="signature"><strong>{{ site.title }}</strong> <span class="separator" aria-hidden="true">|</span> <span>{{ site.subtitle }}</span></p>
 		<ul class="icons">
 			{% for key_value in site.socials %}
 			{% if key_value[1] %}
@@ -14,7 +15,7 @@
 			{% endfor %}
 		</ul>
 		<ul class="copyright">
-			<li>&copy; {{ site.title }} {{ site.subtitle }}</li>
+			<li>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</li>
 		</ul>
 	</div>
 </footer>
